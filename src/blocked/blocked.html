@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Study Lock</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top, #1e293b, #0f172a);
+        color: #e2e8f0;
+        text-align: center;
+      }
+      .card {
+        padding: 32px;
+        max-width: 420px;
+      }
+      h1 {
+        font-size: 24px;
+        margin: 0 0 8px;
+      }
+      p {
+        color: #94a3b8;
+        margin: 0 0 24px;
+      }
+      .countdown {
+        font-size: 48px;
+        font-variant-numeric: tabular-nums;
+        color: #38bdf8;
+        margin-bottom: 24px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+      button {
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: inherit;
+        cursor: pointer;
+      }
+      .encouragement {
+        margin-top: 24px;
+        color: #fbbf24;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Focus time is active</h1>
+      <p>This site is not on your whitelist.</p>
+      <div id="countdown" class="countdown">--:--</div>
+      <div class="actions">
+        <button id="back-button" type="button">Go back</button>
+        <button id="open-settings" type="button">Settings</button>
+      </div>
+      <div class="encouragement">You can do it.</div>
+    </div>
+    <script src="../blocked/blocked.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "extensionName": {
+    "message": "Study Lock"
+  },
+  "extensionDescription": {
+    "message": "Block all domains except a whitelist during a study session."
+  },
+  "blockedTitle": {
+    "message": "Study Lock"
+  },
+  "blockedHeading": {
+    "message": "Focus time is active"
+  },
+  "blockedSubheading": {
+    "message": "This site is not on your whitelist."
+  },
+  "blockedCountdownLabel": {
+    "message": "Unlocks in"
+  },
+  "blockedOpenSettingsLabel": {
+    "message": "Open settings"
+  },
+  "blockedBackLabel": {
+    "message": "Go back"
+  },
+  "blockedEncouragement": {
+    "message": "You can do it."
+  },
+  "passwordPromptTitle": {
+    "message": "Enter password"
+  },
+  "passwordPromptSubmit": {
+    "message": "Unlock"
+  },
+  "passwordWrong": {
+    "message": "Incorrect password."
+  }
+}

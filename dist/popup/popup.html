@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Study Lock</title>
+    <style>
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 16px;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .status {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      #status-text {
+        font-weight: 600;
+      }
+      #countdown {
+        font-variant-numeric: tabular-nums;
+        font-size: 18px;
+        color: #38bdf8;
+      }
+      form,
+      .controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      input[type="number"],
+      input[type="password"] {
+        flex: 1;
+        padding: 6px 8px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: inherit;
+      }
+      button {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: inherit;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #0ea5e9;
+        border-color: #0ea5e9;
+        color: #0f172a;
+        font-weight: 600;
+      }
+      .row {
+        margin-top: 12px;
+        display: flex;
+        justify-content: flex-end;
+      }
+      #password-row {
+        flex-direction: column;
+        gap: 6px;
+        align-items: stretch;
+      }
+      #password-row .inner {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      #password-error {
+        color: #f87171;
+        font-size: 12px;
+        min-height: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Study Lock</h1>
+    <div class="status">
+      <span id="status-text">Unlocked</span>
+      <span id="countdown">--:--</span>
+    </div>
+    <form id="start-form">
+      <input id="duration" type="number" min="1" max="600" value="25" />
+      <button id="start-button" class="primary" type="submit">Start</button>
+    </form>
+    <div id="active-controls" class="controls" style="display: none">
+      <button id="end-button" type="button">End session</button>
+    </div>
+    <div id="password-row" class="row" style="display: none">
+      <div class="inner">
+        <input id="password-input" type="password" placeholder="Password" />
+        <button id="confirm-password" class="primary" type="button">Unlock</button>
+      </div>
+      <div id="password-error"></div>
+    </div>
+    <div class="row">
+      <button id="open-options" type="button">Settings</button>
+    </div>
+    <script src="../popup/popup.js"></script>
+  </body>
+</html>

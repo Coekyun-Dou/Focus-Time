@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Study Lock · Settings</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 16px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      section {
+        margin-bottom: 24px;
+        padding: 16px;
+        border: 1px solid #1e293b;
+        border-radius: 8px;
+        background: #1e293b;
+      }
+      h2 {
+        font-size: 14px;
+        margin: 0 0 12px;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      input[type="text"],
+      input[type="password"] {
+        flex: 1;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #0f172a;
+        color: inherit;
+      }
+      button {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #0f172a;
+        color: inherit;
+        cursor: pointer;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background: #0f172a;
+      }
+      li.empty {
+        color: #64748b;
+        font-style: italic;
+      }
+      #message {
+        min-height: 18px;
+        color: #f87171;
+        margin-top: 8px;
+      }
+      .status {
+        color: #94a3b8;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      label.switch {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .stats-summary {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .stat-card {
+        padding: 12px;
+        border-radius: 6px;
+        background: #0f172a;
+        text-align: center;
+      }
+      .stat-value {
+        font-size: 24px;
+        font-weight: 600;
+        color: #38bdf8;
+      }
+      .stat-label {
+        font-size: 12px;
+        color: #94a3b8;
+        margin-top: 4px;
+      }
+      .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .calendar-title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .calendar-nav {
+        display: flex;
+        gap: 4px;
+      }
+      .calendar-nav button {
+        padding: 4px 10px;
+      }
+      .weekday-labels {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 3px;
+        margin-bottom: 4px;
+      }
+      .weekday-label {
+        text-align: center;
+        font-size: 11px;
+        color: #64748b;
+      }
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 3px;
+      }
+      .calendar-cell {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 3px;
+        background: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: #64748b;
+        position: relative;
+      }
+      .calendar-cell.empty {
+        background: transparent;
+      }
+      .calendar-cell:hover {
+        outline: 1px solid #38bdf8;
+      }
+      .calendar-cell.has-data {
+        color: #e2e8f0;
+      }
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 12px;
+        font-size: 12px;
+        color: #94a3b8;
+      }
+      .legend-cell {
+        width: 12px;
+        height: 12px;
+        border-radius: 2px;
+      }
+      @media (max-width: 720px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Study Lock · Settings</h1>
+    <div class="layout">
+      <div>
+        <section>
+          <h2>Whitelist</h2>
+          <div class="row">
+            <input id="domain-input" type="text" placeholder="example.com" />
+            <button id="add-button" type="button">Add</button>
+          </div>
+          <ul id="whitelist"></ul>
+        </section>
+        <section>
+          <h2>Password protection</h2>
+          <div class="row">
+            <input id="password-input" type="password" placeholder="Set or update password" />
+            <button id="password-button" type="button">Save</button>
+          </div>
+          <div id="password-status" class="status"></div>
+        </section>
+        <section>
+          <h2>Strict mode</h2>
+          <label class="switch">
+            <input id="strict-toggle" type="checkbox" />
+            <span>Require password to change settings during a session</span>
+          </label>
+        </section>
+        <div id="message"></div>
+      </div>
+      <div>
+        <section>
+          <h2>Statistics</h2>
+          <div class="stats-summary">
+            <div class="stat-card">
+              <div id="stat-total" class="stat-value">0m</div>
+              <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-card">
+              <div id="stat-days" class="stat-value">0</div>
+              <div class="stat-label">Active days</div>
+            </div>
+            <div class="stat-card">
+              <div id="stat-streak" class="stat-value">0</div>
+              <div class="stat-label">Current streak</div>
+            </div>
+            <div class="stat-card">
+              <div id="stat-best" class="stat-value">0m</div>
+              <div class="stat-label">Best day</div>
+            </div>
+          </div>
+          <div class="calendar-header">
+            <button id="prev-month" type="button">←</button>
+            <span id="calendar-title" class="calendar-title">2026</span>
+            <button id="next-month" type="button">→</button>
+          </div>
+          <div class="weekday-labels">
+            <div class="weekday-label">Mon</div>
+            <div class="weekday-label">Tue</div>
+            <div class="weekday-label">Wed</div>
+            <div class="weekday-label">Thu</div>
+            <div class="weekday-label">Fri</div>
+            <div class="weekday-label">Sat</div>
+            <div class="weekday-label">Sun</div>
+          </div>
+          <div id="calendar" class="calendar-grid"></div>
+          <div class="legend">
+            <span>Less</span>
+            <div class="legend-cell" style="background: #0f172a"></div>
+            <div class="legend-cell" style="background: #0e4429"></div>
+            <div class="legend-cell" style="background: #006d32"></div>
+            <div class="legend-cell" style="background: #26a641"></div>
+            <div class="legend-cell" style="background: #39d353"></div>
+            <span>More</span>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script src="../options/options.js"></script>
+  </body>
+</html>

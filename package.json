@@ -1,0 +1,22 @@
+{
+  "name": "study-lock",
+  "version": "0.1.0",
+  "description": "An Edge MV3 extension that only allows whitelisted domains during a study session.",
+  "private": true,
+  "scripts": {
+    "build:ts": "tsc -p tsconfig.json",
+    "build:bg": "esbuild src/background/index.ts --bundle --format=iife --target=es2021 --outfile=dist/background/index.js",
+    "build:popup": "esbuild src/popup/popup.ts --bundle --format=iife --target=es2021 --outfile=dist/popup/popup.js",
+    "build:options": "esbuild src/options/options.ts --bundle --format=iife --target=es2021 --outfile=dist/options/options.js",
+    "build:blocked": "esbuild src/blocked/blocked.ts --bundle --format=iife --target=es2021 --outfile=dist/blocked/blocked.js",
+    "build": "npm run build:ts && npm run build:bg && npm run build:popup && npm run build:options && npm run build:blocked && node scripts/copy-assets.js",
+    "watch": "tsc -p tsconfig.json --watch",
+    "clean": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true})\"",
+    "package": "npm run clean && npm run build"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.332",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.4.0"
+  }
+}
