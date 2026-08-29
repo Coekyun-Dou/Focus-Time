@@ -30,6 +30,8 @@
 - ⚡ **严格模式**
   开启后，锁定期间任何修改设置的操作均需密码验证，为你的专注力加上“双重锁”。
 
+<video src="https://github.com/Coekyun-Dou/Focus-Time/blob/main/readmesrc/8.mp4?raw=true"></video>
+
 ------
 
 ### 📁 目录结构
@@ -112,8 +114,6 @@ Step3：启动浏览器插件
 5. **结束锁定**
    - 学习时间结束后，锁定会自动解除 ✅
    - 如需提前结束，点击 **End session** 按钮；若已设置密码，则需验证通过后方可退出 🔐
-
-<video src="C:\Users\Duuuzx\Downloads\Video Project 2 (1).mp4"></video>
 
 ------
 
