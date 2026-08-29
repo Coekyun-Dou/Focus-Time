@@ -73,22 +73,29 @@ npm run build
 
 1、打开浏览器，进入 `edge://extensions`
 
-![image-20260829144622947](C:\Users\Duuuzx\AppData\Roaming\Typora\typora-user-images\image-20260829144622947.png)
+![image-20260829144622947](https://github.com/Coekyun-Dou/Focus-Time/blob/main/readmesrc/1.png?raw=true)
 
 2、在页面右上角，**打开「开发人员模式」** 开关
 
-<img src="C:\Users\Duuuzx\AppData\Roaming\Typora\typora-user-images\image-20260829144714553.png" alt="image-20260829144714553" style="zoom:80%;" />
+<img src="https://github.com/Coekyun-Dou/Focus-Time/blob/main/readmesrc/2.png?raw=true" alt="image-20260829144714553" style="zoom:80%;" />
 
 3、点击 **「加载解压缩的扩展」**，选择本项目中的 `dist/` 文件夹
-![image-20260829144747294](C:\Users\Duuuzx\AppData\Roaming\Typora\typora-user-images\image-20260829144747294.png)
 
-![image-20260829145320577](C:\Users\Duuuzx\AppData\Roaming\Typora\typora-user-images\image-20260829145320577.png)
+Step1：加载压缩的扩展![image-20260829144747294](https://github.com/Coekyun-Dou/Focus-Time/blob/main/readmesrc/3.png?raw=true)
+
+Step2：选择 `dist/` 文件夹
+
+<img src="https://github.com/Coekyun-Dou/Focus-Time/blob/main/readmesrc/4.png?raw=true" alt="image-20260829144714553" style="zoom:60%;" />
+
+Step3：启动浏览器插件
+
+![image-20260829145320577](https://github.com/Coekyun-Dou/Focus-Time/blob/main/readmesrc/5.png?raw=true)
 
 4、加载成功后，点击工具栏上的插件图标 🧩，即可开始使用
 
-<img src="C:\Users\Duuuzx\AppData\Roaming\Typora\typora-user-images\image-20260829145447260.png" alt="image-20260829145447260" style="zoom:67%;" />
+<img src="https://github.com/Coekyun-Dou/Focus-Time/blob/main/readmesrc/6.png?raw=true" alt="image-20260829145447260" style="zoom:67%;" />
 
-<img src="C:\Users\Duuuzx\AppData\Roaming\Typora\typora-user-images\image-20260829145515392.png" alt="image-20260829145515392" style="zoom:80%;" />
+<img src="https://github.com/Coekyun-Dou/Focus-Time/blob/main/readmesrc/7.png?raw=true" alt="image-20260829145515392" style="zoom:80%;" />
 
 ------
 
