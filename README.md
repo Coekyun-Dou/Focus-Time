@@ -77,7 +77,7 @@ npm run build
 
 ![image-20260829144622947](https://github.com/Coekyun-Dou/Focus-Time/blob/main/readmesrc/1.png?raw=true)
 
-2、在页面右上角，**打开「开发人员模式」** 开关
+2、在页面右下角，**打开「开发人员模式」** 开关
 
 <img src="https://github.com/Coekyun-Dou/Focus-Time/blob/main/readmesrc/2.png?raw=true" alt="image-20260829144714553" style="zoom:80%;" />
 
